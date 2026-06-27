@@ -46,7 +46,6 @@
 								<li><a href="#experience">Experience</a></li>
 								<li><a href="#certifications">Certifications</a></li>
 								<li><a href="#education">Education</a></li>
-								<!--<li><a href="#elements">Elements</a></li>-->
 							</ul>
 						</nav>
 					</header>
@@ -57,62 +56,86 @@
 						<!-- Summary -->
 							<article id="summary">
 								<h2 class="major">Summary</h2>
-								<p>AWS Certified Solutions Architect Associate with hands-on experience building cloud infrastructure using S3, CloudFront, Lambda, and Terraform. Focused on entry-level cloud engineering and support roles involving infrastructure automation, AWS architecture, and security best practices. Self-motivated, lab-driven learner focused on turning self-study into real, deployed cloud infrastructure.</p>
+								<p>AWS Certified Solutions Architect with five production AWS projects, built using Terraform IaC and GitHub Actions CI/CD pipelines. Hands-on experience architecting multi-tier applications on ECS Fargate microservices, serverless event-driven systems, and secure VPC network designs. Pursuing cloud engineering, infrastructure, and SRE roles where strong fundamentals and production-grade AWS project work can drive immediate contribution.</p>
 							</article>
 
 						<!-- Skills -->
 							<article id="skills">
 								<h2 class="major">Skills</h2>
 								<ul>
-									<li><strong>Cloud:</strong> AWS (EC2, S3, VPC, IAM, RDS, CloudFront, CloudWatch, Lambda)</li>
-									<li><strong>Networking:</strong> TCP/IP, DNS, DHCP, VLANs, Subnetting, Security Groups, Network ACLs</li>
-									<li><strong>Systems:</strong> Windows Server, Active Directory, Linux</li>
-									<li><strong>Tools:</strong> GitHub, GitHub Actions (CI/CD), AWS CLI, Terraform, PowerShell</li>
-									<li><strong>Concepts:</strong> Troubleshooting, System Administration, Security Best Practices, Multi-Tier Architecture</li>
+									<li><strong>Cloud:</strong> AWS (ECS Fargate, EC2, S3, VPC, IAM, RDS, CloudFront, ALB, API Gateway, Lambda, SNS, DynamoDB, CloudWatch, ECR, NAT Gateway, Route 53)</li>
+									<li><strong>IaC & CI/CD:</strong> Terraform, GitHub Actions (OIDC), AWS CLI, Docker</li>
+									<li><strong>Networking:</strong> TCP/IP, DNS, DHCP, VLANs, Subnetting, Security Groups, NACLs, VPC Peering, Bastion Hosts</li>
+									<li><strong>Systems & Tools:</strong> Linux, Windows Server, Active Directory, PowerShell, VS Code</li>
+									<li><strong>Concepts:</strong> Microservices Architecture, Multi-Tier Architecture, Zero-Trust Network Design, Least-Privilege IAM, CI/CD Automation, Infrastructure as Code</li>
 								</ul>
 							</article>
 
-												<!-- Experience -->
+						<!-- Experience -->
 							<article id="experience">
 								<h2 class="major">Projects</h2>
+
+								<!-- AWS Operations Dashboard -->
+								<h3>AWS Operations Dashboard — ECS Fargate Microservices</h3>
+								<ul>
+									<li>Built a containerized operations dashboard with three independent Flask microservices on ECS Fargate, each exposing live AWS data — billing, resource inventory, and CloudWatch alarms — without requiring AWS console access</li>
+									<li>Deployed ECS tasks in private subnets with no public IPs; all outbound AWS API calls route through a NAT Gateway</li>
+									<li>Configured CloudFront with two origins and path-based cache behaviors to serve frontend from S3 and route API calls to the ALB under a single domain, eliminating CORS</li>
+									<li>Protected the ALB with a secret custom origin header validated on every listener rule — any request bypassing CloudFront returns 403</li>
+									<li>Assigned least-privilege IAM task roles per service with inline policies scoped to exactly the AWS actions each container needs</li>
+									<li>Provisioned 40+ AWS resources with Terraform and built two OIDC-authenticated GitHub Actions pipelines — one for Docker image builds and ECS deployments, one for frontend S3 uploads and CloudFront cache invalidation</li>
+								</ul>
+
+								<!-- Three-Tier E-Commerce -->
+								<h3>Three-Tier E-Commerce Web App — KL Performance</h3>
+								<ul>
+									<li>Built a fully functional three-tier web application on AWS — a car parts storefront with a web tier (Nginx), app tier (Flask), and database tier (RDS MySQL) across a multi-AZ VPC</li>
+									<li>Implemented security group chaining so each tier only accepts traffic from the layer directly above it — ALB to web, web to app, app to database</li>
+									<li>Configured Nginx as a reverse proxy to forward cart requests to private app servers, keeping the app tier off the public internet</li>
+									<li>Integrated SNS for order confirmation emails triggered on every cart submission</li>
+									<li>Used EC2 Instance Connect Endpoint for secure private instance access without a bastion host</li>
+									<li>Deployed all infrastructure with Terraform and automated web server updates via a GitHub Actions pipeline using SSM</li>
+								</ul>
+
+								<!-- Serverless Notification System -->
+								<h3>Serverless Event-Driven Notification System</h3>
+								<ul>
+									<li>Built a serverless notification pipeline using API Gateway, Lambda, and SNS to process and deliver event-driven alerts</li>
+									<li>Configured API Gateway with Lambda proxy integration to trigger serverless functions on incoming requests</li>
+									<li>Implemented Lambda functions in Python to process event payloads and publish messages to SNS topics</li>
+									<li>Managed subscriber endpoints and delivery across multiple notification channels through SNS</li>
+									<li>Provisioned all infrastructure with Terraform and deployed function updates via GitHub Actions</li>
+								</ul>
+
+								<!-- VPC Networking -->
+								<h3>AWS VPC Networking & Security Project</h3>
+								<ul>
+									<li>Designed a production-style multi-AZ VPC with public and private subnet segmentation, NAT Gateway, and Internet Gateway</li>
+									<li>Configured VPC Peering between two VPCs with custom route tables to enable private cross-VPC communication</li>
+									<li>Deployed a Bastion Host for secure SSH access to private instances and enabled VPC Flow Logs for network traffic monitoring</li>
+									<li>Built and enforced security group and NACL rules to control inbound and outbound traffic at both the instance and subnet level</li>
+									<li>Provisioned all networking infrastructure with Terraform</li>
+								</ul>
 
 								<!-- Cloud Resume Challenge -->
 								<h3>Cloud Resume Challenge | resume.kevinlutes.com</h3>
 								<ul>
-									<li>Built and deployed a serverless resume website using S3 and CloudFront for global content delivery and high availability</li>
-									<li>Automated AWS infrastructure using Terraform for repeatable deployments</li>
-									<li>Implemented CI/CD with GitHub Actions to deploy frontend updates to S3 on code changes</li>
-									<li>Built a real-time visitor counter using AWS Lambda (Function URL) and DynamoDB</li>
-									<li>Integrated JavaScript frontend to display live visitor data</li>
-									<li>Configured Route 53 for custom domain routing to CloudFront</li>
+									<li>Built and deployed a serverless resume website using S3 and CloudFront for global content delivery</li>
+									<li>Built a real-time visitor counter using AWS Lambda and DynamoDB with a JavaScript frontend displaying live data</li>
+									<li>Configured Route 53 for custom domain routing and ACM for HTTPS</li>
+									<li>Automated infrastructure with Terraform and frontend deployments with a GitHub Actions CI/CD pipeline</li>
 								</ul>
 
-								<!-- AWS Core Infrastructure -->
-								<h3>AWS Core Infrastructure & Security Labs (VPC, IAM, Multi-Tier Architecture)</h3>
-								<ul>
-									<li>Designed a multi-subnet VPC for public and private network segmentation</li>
-									<li>Built a three-tier architecture using EC2 and RDS (MySQL)</li>
-									<li>Configured IAM users, groups, and roles with least-privilege access</li>
-									<li>Implemented security groups and NACLs for traffic control</li>
-									<li>Used CloudWatch for basic system monitoring</li>
-								</ul>
-
-								<!-- Active Directory -->
+								<!-- Labs -->
 								<h3>Active Directory & Windows Server Lab</h3>
 								<ul>
-									<li>Deployed a Windows Server Active Directory domain environment</li>
-									<li>Created users, groups, and Organizational Units (OUs) for identity management</li>
-									<li>Configured DNS and DHCP for internal networking</li>
-									<li>Applied Group Policy Objects (GPOs) for security enforcement</li>
+									<li>Deployed a Windows Server Active Directory domain environment with users, groups, and Organizational Units</li>
+									<li>Configured DNS and DHCP for internal networking and applied Group Policy Objects for security enforcement</li>
 								</ul>
 
-								<!-- VLAN Lab -->
-								<h3>Enterprise Networking (VLAN Lab – Cisco Packet Tracer)</h3>
+								<h3>Enterprise Networking (VLAN Lab — Cisco Packet Tracer)</h3>
 								<ul>
-									<li>Designed VLAN-based network segmentation in Cisco Packet Tracer</li>
-									<li>Created multiple VLANs to isolate network traffic</li>
-									<li>Configured inter-VLAN routing for controlled communication</li>
-									<li>Tested connectivity to validate segmentation</li>
+									<li>Designed VLAN-based network segmentation with inter-VLAN routing and validated traffic isolation across segments</li>
 								</ul>
 
 								<h2 class="major">Experience</h2>
@@ -137,7 +160,6 @@
 									<div class="cert-item">
 										<img src="assets/images/comptia_network_plus.png" alt="CompTIA Network+" title="CompTIA Network+" />
 									</div>
-									<!-- Add more certifications here -->
 								</div>
 							</article>
 
@@ -145,8 +167,8 @@
 							<article id="education">
 								<h2 class="major">Education</h2>
 								<p><strong>University of California, Riverside</strong><br>
-                				Bachelor of Science in Business Administration with a focus in Information Systems</p>
-								</article>
+								Bachelor of Science in Business Administration with a focus in Information Systems</p>
+							</article>
 					</div>
 
 				<!-- Footer -->
