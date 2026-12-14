@@ -10,6 +10,11 @@
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<link rel="icon" type="image/png" href="favicon.png">
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			/* 6 nav items: keep the connector line above the menu and restore the middle divider */
+			#header nav.use-middle:after { height: calc(100% - 2.75rem); }
+			#header nav.use-middle ul li.is-middle { border-left: solid 1px #ffffff; }
+		</style>
 
 		<!-- Google tag (gtag.js) -->
 		<script async src="https://www.googletagmanager.com/gtag/js?id=G-0FGRWM0VYP"></script>
@@ -43,6 +48,7 @@
 							<ul>
 								<li><a href="#summary">Summary</a></li>
 								<li><a href="#skills">Skills</a></li>
+								<li><a href="#projects">Projects</a></li>
 								<li><a href="#experience">Experience</a></li>
 								<li><a href="#certifications">Certifications</a></li>
 								<li><a href="#education">Education</a></li>
@@ -56,7 +62,7 @@
 						<!-- Summary -->
 							<article id="summary">
 								<h2 class="major">Summary</h2>
-								<p>AWS Certified Solutions Architect with five production AWS projects, built using Terraform IaC and GitHub Actions CI/CD pipelines. Hands-on experience architecting multi-tier applications on ECS Fargate microservices, serverless event-driven systems, and secure VPC network designs. Pursuing cloud engineering, infrastructure, and SRE roles where strong fundamentals and production-grade AWS project work can drive immediate contribution.</p>
+								<p>AWS Certified Solutions Architect with CompTIA Network+ and A+ certifications and the RHCSA scheduled for December 2026. I learn by building: five AWS environments deployed with Terraform and GitHub Actions, a full-stack web app, a Windows Server and Active Directory lab, and a home network with a managed switch, VLANs, and firewall rules. Pursuing IT support, infrastructure, and network operations roles where I can keep growing on a strong team.</p>
 							</article>
 
 						<!-- Skills -->
@@ -66,85 +72,80 @@
 									<li><strong>Cloud:</strong> AWS (ECS Fargate, EC2, S3, VPC, IAM, RDS, CloudFront, ALB, API Gateway, Lambda, SNS, DynamoDB, CloudWatch, ECR, NAT Gateway, Route 53)</li>
 									<li><strong>IaC & CI/CD:</strong> Terraform, GitHub Actions (OIDC), AWS CLI, Docker</li>
 									<li><strong>Networking:</strong> TCP/IP, DNS, DHCP, VLANs, Subnetting, Security Groups, NACLs, VPC Peering, Bastion Hosts</li>
-									<li><strong>Systems & Tools:</strong> Linux, Windows Server, Active Directory, PowerShell, VS Code</li>
+									<li><strong>Systems & Tools:</strong> Linux (RHEL), Windows Server, Active Directory, PowerShell, Bash, Git, VS Code</li>
 									<li><strong>Concepts:</strong> Microservices Architecture, Multi-Tier Architecture, Zero-Trust Network Design, Least-Privilege IAM, CI/CD Automation, Infrastructure as Code</li>
 								</ul>
 							</article>
 
+						<!-- Projects -->
+							<article id="projects">
+								<h2 class="major">Projects</h2>
+									<h3>Event Ticket Tracker</h3>
+									<ul>
+										<li>Built a full-stack web app with a Node.js/Express REST API, Angular frontend, and MySQL database on RDS</li>
+										<li>Deployed on ECS Fargate in private subnets behind CloudFront and an ALB, with a secret origin header so traffic can only arrive through CloudFront, all provisioned with Terraform</li>
+										<li>Debug issues by reading CloudWatch logs, inspecting API requests and JSON payloads, and querying the database with SQL</li>
+									</ul>
+
+									<h3>Home Network Lab</h3>
+									<ul>
+										<li>Configured a managed switch and router with VLAN segmentation, subnet planning, and routing and firewall rules</li>
+										<li>Troubleshoot addressing, DHCP, DNS, and connectivity problems on physical equipment</li>
+									</ul>
+
+									<h3>Active Directory &amp; Windows Server Lab</h3>
+									<ul>
+										<li>Deployed a Windows Server Active Directory domain with users, groups, and Organizational Units</li>
+										<li>Configured DNS and DHCP and applied Group Policy Objects for security enforcement</li>
+									</ul>
+
+									<h3>AWS VPC Networking &amp; Security</h3>
+									<ul>
+										<li>Designed a multi-AZ VPC with public and private subnets, NAT Gateway, VPC Peering, and custom route tables</li>
+										<li>Secured access with a bastion host, security groups, and NACLs, and monitored traffic with VPC Flow Logs</li>
+									</ul>
+
+									<h3>AWS Operations Dashboard: ECS Fargate Microservices</h3>
+									<ul>
+										<li>Built three Flask microservices on ECS Fargate showing live AWS billing, resource inventory, and CloudWatch alarms</li>
+										<li>Ran tasks in private subnets behind CloudFront and an ALB protected by a secret origin header, with least-privilege IAM roles per service</li>
+										<li>Provisioned 40+ resources with Terraform and deployed through OIDC-authenticated GitHub Actions pipelines</li>
+									</ul>
+
+									<h3>Three-Tier E-Commerce Web App: KL Performance</h3>
+									<ul>
+										<li>Built a car parts storefront with Nginx, Flask, and RDS MySQL tiers across a multi-AZ VPC</li>
+										<li>Chained security groups so each tier only accepts traffic from the one above it, and sent order confirmations through SNS</li>
+									</ul>
+
+									<h3>Serverless Event-Driven Notification System</h3>
+									<ul>
+										<li>Built a notification pipeline with API Gateway, Lambda (Python), and SNS</li>
+										<li>Provisioned with Terraform and deployed function updates through GitHub Actions</li>
+									</ul>
+
+									<h3>Cloud Resume Challenge | resume.kevinlutes.com</h3>
+									<ul>
+										<li>Built this site on S3 and CloudFront with Route 53 and HTTPS, plus a Lambda and DynamoDB visitor counter</li>
+										<li>Automated infrastructure with Terraform and deployments with GitHub Actions</li>
+									</ul>
+
+									<h3>Enterprise Networking (VLAN Lab, Cisco Packet Tracer)</h3>
+									<ul>
+										<li>Designed VLAN segmentation with inter-VLAN routing and validated traffic isolation</li>
+									</ul>
+							</article>
+
 						<!-- Experience -->
 							<article id="experience">
-								<h2 class="major">Projects</h2>
-
-								<!-- AWS Operations Dashboard -->
-								<h3>AWS Operations Dashboard — ECS Fargate Microservices</h3>
-								<ul>
-									<li>Built a containerized operations dashboard with three independent Flask microservices on ECS Fargate, each exposing live AWS data — billing, resource inventory, and CloudWatch alarms — without requiring AWS console access</li>
-									<li>Deployed ECS tasks in private subnets with no public IPs; all outbound AWS API calls route through a NAT Gateway</li>
-									<li>Configured CloudFront with two origins and path-based cache behaviors to serve frontend from S3 and route API calls to the ALB under a single domain, eliminating CORS</li>
-									<li>Protected the ALB with a secret custom origin header validated on every listener rule — any request bypassing CloudFront returns 403</li>
-									<li>Assigned least-privilege IAM task roles per service with inline policies scoped to exactly the AWS actions each container needs</li>
-									<li>Provisioned 40+ AWS resources with Terraform and built two OIDC-authenticated GitHub Actions pipelines — one for Docker image builds and ECS deployments, one for frontend S3 uploads and CloudFront cache invalidation</li>
-								</ul>
-
-								<!-- Three-Tier E-Commerce -->
-								<h3>Three-Tier E-Commerce Web App — KL Performance</h3>
-								<ul>
-									<li>Built a fully functional three-tier web application on AWS — a car parts storefront with a web tier (Nginx), app tier (Flask), and database tier (RDS MySQL) across a multi-AZ VPC</li>
-									<li>Implemented security group chaining so each tier only accepts traffic from the layer directly above it — ALB to web, web to app, app to database</li>
-									<li>Configured Nginx as a reverse proxy to forward cart requests to private app servers, keeping the app tier off the public internet</li>
-									<li>Integrated SNS for order confirmation emails triggered on every cart submission</li>
-									<li>Used EC2 Instance Connect Endpoint for secure private instance access without a bastion host</li>
-									<li>Deployed all infrastructure with Terraform and automated web server updates via a GitHub Actions pipeline using SSM</li>
-								</ul>
-
-								<!-- Serverless Notification System -->
-								<h3>Serverless Event-Driven Notification System</h3>
-								<ul>
-									<li>Built a serverless notification pipeline using API Gateway, Lambda, and SNS to process and deliver event-driven alerts</li>
-									<li>Configured API Gateway with Lambda proxy integration to trigger serverless functions on incoming requests</li>
-									<li>Implemented Lambda functions in Python to process event payloads and publish messages to SNS topics</li>
-									<li>Managed subscriber endpoints and delivery across multiple notification channels through SNS</li>
-									<li>Provisioned all infrastructure with Terraform and deployed function updates via GitHub Actions</li>
-								</ul>
-
-								<!-- VPC Networking -->
-								<h3>AWS VPC Networking & Security Project</h3>
-								<ul>
-									<li>Designed a production-style multi-AZ VPC with public and private subnet segmentation, NAT Gateway, and Internet Gateway</li>
-									<li>Configured VPC Peering between two VPCs with custom route tables to enable private cross-VPC communication</li>
-									<li>Deployed a Bastion Host for secure SSH access to private instances and enabled VPC Flow Logs for network traffic monitoring</li>
-									<li>Built and enforced security group and NACL rules to control inbound and outbound traffic at both the instance and subnet level</li>
-									<li>Provisioned all networking infrastructure with Terraform</li>
-								</ul>
-
-								<!-- Cloud Resume Challenge -->
-								<h3>Cloud Resume Challenge | resume.kevinlutes.com</h3>
-								<ul>
-									<li>Built and deployed a serverless resume website using S3 and CloudFront for global content delivery</li>
-									<li>Built a real-time visitor counter using AWS Lambda and DynamoDB with a JavaScript frontend displaying live data</li>
-									<li>Configured Route 53 for custom domain routing and ACM for HTTPS</li>
-									<li>Automated infrastructure with Terraform and frontend deployments with a GitHub Actions CI/CD pipeline</li>
-								</ul>
-
-								<!-- Labs -->
-								<h3>Active Directory & Windows Server Lab</h3>
-								<ul>
-									<li>Deployed a Windows Server Active Directory domain environment with users, groups, and Organizational Units</li>
-									<li>Configured DNS and DHCP for internal networking and applied Group Policy Objects for security enforcement</li>
-								</ul>
-
-								<h3>Enterprise Networking (VLAN Lab — Cisco Packet Tracer)</h3>
-								<ul>
-									<li>Designed VLAN-based network segmentation with inter-VLAN routing and validated traffic isolation across segments</li>
-								</ul>
-
 								<h2 class="major">Experience</h2>
-								<h3>Manager — Joey Restaurants, Los Angeles, CA (2023 – Present)</h3>
-								<ul>
-									<li>Managed competing priorities and high-volume workflows in a fast-paced environment, consistently meeting performance standards</li>
-									<li>Resolved customer issues efficiently and professionally, developing strong troubleshooting and communication skills</li>
-									<li>Collaborated across front-of-house and kitchen teams, building cross-functional coordination skills</li>
-								</ul>
+									<h3>Server, JOEY Restaurants, Los Angeles, CA (2023 to Present)</h3>
+									<ul>
+										<li>Deliver high-volume guest service in a fast-paced, premium dining environment</li>
+										<li>Manage multiple tables at once, prioritizing in real time and staying calm during peak service</li>
+										<li>Enter orders and process payments accurately in the POS system, and communicate clearly with the kitchen and bar</li>
+										<li>Resolve guest concerns on the spot, and help new team members learn the floor</li>
+									</ul>
 							</article>
 
 						<!-- Certifications -->
@@ -161,6 +162,7 @@
 										<img src="assets/images/comptia_network_plus.png" alt="CompTIA Network+" title="CompTIA Network+" />
 									</div>
 								</div>
+								<p>RHCSA, Red Hat Certified System Administrator: exam scheduled December 2026</p>
 							</article>
 
 						<!-- Education -->
